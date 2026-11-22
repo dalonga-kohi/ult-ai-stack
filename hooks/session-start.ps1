@@ -2,9 +2,9 @@ $plugin = if ($env:CLAUDE_PLUGIN_ROOT) { $env:CLAUDE_PLUGIN_ROOT } else { Split-
 $root = if ($env:CLAUDE_PROJECT_DIR) { $env:CLAUDE_PROJECT_DIR } else { (Get-Location).Path }
 
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-[Console]::Out.Write([System.IO.File]::ReadAllText((Join-Path $plugin 'hooks/core.md')))
+[Console]::Out.Write([System.IO.File]::ReadAllText((Join-Path $plugin 'skills/setup/CORE.md')))
 
-$runner = Join-Path $plugin 'bin/ult-run.ps1'
+$runner = Join-Path $plugin 'skills/ship/scripts/ult-run.ps1'
 Write-Output "Quiet runner: powershell -NoProfile -ExecutionPolicy Bypass -File `"$runner`" '<command>'"
 if (Test-Path -LiteralPath (Join-Path $root 'docs/map/README.md')) {
   Write-Output "Feature map: docs/map/README.md"

@@ -35,12 +35,12 @@ Every later session reads these mid-task with no memory of the interview. Each r
 
 ## Cold read
 
-Every planning doc and issue draft is tested by `ult:goldfish` before the user sees it as final, because a doc only its author understands fails the next agent silently.
+Every planning doc and issue draft is tested by `goldfish` before the user sees it as final, because a doc only its author understands fails the next agent silently.
 
-1. Send `ult:goldfish` the paths, nothing else, and the kind of each. Never your summary of the interview: that is the context the builder will not have. A sub-issue is read alone, one goldfish per part, in parallel: its builder will have that issue and the code, nothing else.
+1. Send `goldfish` the paths, nothing else, and the kind of each. Never your summary of the interview: that is the context the builder will not have. A sub-issue is read alone, one goldfish per part, in parallel: its builder will have that issue and the code, nothing else.
 2. A finding the interview already settled means the doc failed to say it: fix the doc. A finding the interview did not settle is a question for the user, asked with the goldfish's wording and challenged like any other answer. Never fill a hole with your own guess.
 3. A `PREMISE` finding is put to the user as an objection, the way [INTERVIEW.md](../grill-me/INTERVIEW.md) "Stance" says, and the answer goes under `Challenges` in `.ult/grill.md`.
-4. Send a new `ult:goldfish` on each revised doc, with no word of the first round, so it judges the doc and not your fixes. At most two rounds. Whatever still stands goes under `Open` or `Risks`, and you tell the user it is there.
+4. Send a new `goldfish` on each revised doc, with no word of the first round, so it judges the doc and not your fixes. At most two rounds. Whatever still stands goes under `Open` or `Risks`, and you tell the user it is there.
 
 ## docs/PRODUCT.md
 

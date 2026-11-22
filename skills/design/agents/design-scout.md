@@ -1,6 +1,6 @@
 ---
 name: design-scout
-description: Studies reference sites for a UI surface and returns measured observations (layout, type, spacing, color, motion). Use at the start of ult:design, before a visual direction is chosen.
+description: Studies reference sites for a UI surface and returns measured observations (layout, type, spacing, color, motion). Use at the start of design, before a visual direction is chosen.
 model: haiku
 ---
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-cat "${CLAUDE_PLUGIN_ROOT}/hooks/core.md"
+cat "${CLAUDE_PLUGIN_ROOT}/skills/setup/CORE.md"
 
 root="${CLAUDE_PROJECT_DIR:-$PWD}"
-echo "Quiet runner: bash \"${CLAUDE_PLUGIN_ROOT}/bin/ult-run\" '<command>'"
+echo "Quiet runner: bash \"${CLAUDE_PLUGIN_ROOT}/skills/ship/scripts/ult-run\" '<command>'"
 if [ -f "$root/docs/map/README.md" ]; then
   echo "Feature map: docs/map/README.md"
 else

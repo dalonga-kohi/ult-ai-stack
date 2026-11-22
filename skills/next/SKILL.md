@@ -13,7 +13,7 @@ Answer "where am I and what do I do now" from recorded state, in a few lines. Ch
 1. `.ult/task.md`: an unfinished task. The first unticked slice is the next step. `.ult/grill.md`: an unfinished interview; its first `Open` line is the next question.
 2. `git status --short --branch` and `git log --oneline -5`: uncommitted work, and a branch ahead of its remote.
 3. `gh pr list --author "@me" --state open --json number,title,reviewDecision,statusCheckRollup`: pull requests waiting on checks, review or a merge.
-4. `gh issue list --label epic --state open --json number,title`: epics from `ult:grill-me` and `ult:new`, oldest first. For each one, list its parts with `gh api "repos/{owner}/{repo}/issues/<n>/sub_issues" --jq ".[] | [.number, .state, .title] | @tsv"`, or read the `Parts` checklist in its body if that call fails. Read the `Blocked by` line of the open parts only.
+4. `gh issue list --label epic --state open --json number,title`: epics from `grill-me` and `new`, oldest first. For each one, list its parts with `gh api "repos/{owner}/{repo}/issues/<n>/sub_issues" --jq ".[] | [.number, .state, .title] | @tsv"`, or read the `Parts` checklist in its body if that call fails. Read the `Blocked by` line of the open parts only.
 
 ## Pick the one next action, first match wins
 
@@ -24,6 +24,8 @@ Answer "where am I and what do I do now" from recorded state, in a few lines. Ch
 5. An open part whose blockers are all closed, first in the oldest epic's order: `/ult:ship #<number>` in a new session (/clear).
 6. An epic whose parts are all closed: close it with `gh issue close <number>`.
 7. Nothing recorded: say so in one line.
+
+Write each command the way your skill list names the skill: `/ult:ship` from the plugin, `/ship` when installed alone.
 
 ## Reply
 

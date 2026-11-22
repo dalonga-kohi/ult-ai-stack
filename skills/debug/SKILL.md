@@ -27,7 +27,7 @@ A bug is fixed when you can make it appear on demand, explain why it happens, an
 
 7. **Prove and pin.** The reproduction now passes and stays in the suite as a regression test, named for the behavior. Run the `full` check.
 
-8. **Look for siblings.** Search for the same mistake elsewhere (`rg` for the pattern). Fix those inside the area you are already changing; open an issue with `ult:defer` for the rest.
+8. **Look for siblings.** Search for the same mistake elsewhere (`rg` for the pattern). Fix those inside the area you are already changing; open an issue with `defer` for the rest.
 
 ## Rules
 

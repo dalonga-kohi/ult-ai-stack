@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Find the shortest path from the current code to a goal before building. Reuse, cut, choose a route, slice vertically, and send work too big for one pull request to ult:grill-me. Use before any non-trivial implementation, or alone to plan without coding.
+description: Find the shortest path from the current code to a goal before building. Reuse, cut, choose a route, slice vertically, and send work too big for one pull request to grill-me. Use before any non-trivial implementation, or alone to plan without coding.
 license: MIT
 argument-hint: <what to plan>
 ---
@@ -32,7 +32,7 @@ A plan is the shortest sequence of verified steps from the code as it is to the 
 
 ## Large work goes to issues, never into one go
 
-This holds even when the request says to do all of it. One oversized change is reviewed badly, verified badly and reverted whole, and the session that builds it runs out of context before the end. Stop planning. The work goes through `ult:grill-me`, which settles the open decisions with the user and files each part as a sub-issue that fits one fresh session.
+This holds even when the request says to do all of it. One oversized change is reviewed badly, verified badly and reverted whole, and the session that builds it runs out of context before the end. Stop planning. The work goes through `grill-me`, which settles the open decisions with the user and files each part as a sub-issue that fits one fresh session.
 
 ## Write the plan
 
@@ -52,4 +52,4 @@ At most 16 lines. A plan that needs more is hiding a second feature: return to s
 
 ## On request
 
-`/ult:plan <what>`: produce the plan and change no code. End with the `/ult:ship` command that starts it. When the work is Large, write no plan: say which size test it fails and give `/ult:grill-me <what>` instead.
+`/ult:plan <what>`: produce the plan and change no code. End with the `/ult:ship` command that starts it. When the work is Large, write no plan: say which size test it fails and give `/ult:grill-me <what>` instead. Write each command the way your skill list names the skill: `/ult:ship` from the plugin, `/ship` when installed alone.

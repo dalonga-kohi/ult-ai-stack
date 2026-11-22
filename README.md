@@ -15,9 +15,9 @@ The skills alone, for Claude Code, Codex, Cursor and the other agents [skills.sh
 npx skills add dalonga-kohi/ult-ai-stack
 ```
 
-This installs the skills only. The subagents, the always-on rules, the commit guard and the scripts in `bin/` come with the plugin.
+Install all of them: the skills call each other. Each skill carries what it needs: the subagent prompts, the quiet runner and the drift check. Without the plugin, a skill that sends a subagent starts a fresh general-purpose one on the same model with the same prompt, tools and reply shape, and `setup` writes the always-on rules into your `CLAUDE.md` or `AGENTS.md`. Commands drop the prefix: `/ship` instead of `/ult:ship`. Only the commit guard needs the plugin.
 
-Requirements: `git`, the GitHub CLI (`gh auth login`), and Lean 4 through `elan` if you want `ult:prove`. Works on Linux, macOS and Windows; see [Windows](#windows).
+Requirements: `git`, the GitHub CLI (`gh auth login`), and Lean 4 through `elan` if you want `prove`. Works on Linux, macOS and Windows; see [Windows](#windows).
 
 Then, once in each repository:
 
@@ -79,7 +79,7 @@ Before you see the docs, `goldfish`, reading only `PRODUCT.md` and the ADRs, mus
 
 ## What is in it
 
-**Always on** (`hooks/core.md`, about 400 words, injected at session start): ten rules covering goal before code, one change per check, never weakening a check, comments, tending the codebase, deferring with issues, guarding context, code as the single source of truth, encoding lessons, and terse chat with factual reports.
+**Always on** (`skills/setup/CORE.md`, about 400 words, injected at session start by the plugin, written into `CLAUDE.md` or `AGENTS.md` by `setup` without it): ten rules covering goal before code, one change per check, never weakening a check, comments, tending the codebase, deferring with issues, guarding context, code as the single source of truth, encoding lessons, and terse chat with factual reports.
 
 **Skills**, loaded only when needed:
 
@@ -102,7 +102,7 @@ Before you see the docs, `goldfish`, reading only `PRODUCT.md` and the ADRs, mus
 | `defer` | Open a GitHub issue for anything out of scope |
 | `setup` | Per-repo bootstrap |
 
-**Subagents**, each with a fixed, capped reply format:
+**Subagents** (in `skills/<owner>/agents/`), each with a fixed, capped reply format. Without the plugin, the skill runs the same file as a fresh general-purpose subagent:
 
 | Agent | Model | Job |
 | --- | --- | --- |
@@ -114,9 +114,9 @@ Before you see the docs, `goldfish`, reading only `PRODUCT.md` and the ADRs, mus
 | `critic` | Sonnet | Judge the rendered UI from screenshots alone and grade it: works, clear, decided, finished, copy |
 | `goldfish` | Sonnet | Read planning docs with no memory and only the `Read` tool, say what it would build from them, then attack them: holes, conflicts, untestable lines, unbacked assumptions, undecided cases, broken traceability, and the strongest case the plan is wrong. `READY` or `NOT READY` |
 
-**Drift check** (`bin/ult-doccheck`, `bin/ult-doccheck.ps1`): verifies every path, symbol and link in `docs/map/`. One `PASS` line, or one `BROKEN` line per stale pointer.
+**Drift check** (`skills/map/scripts/ult-doccheck`, `ult-doccheck.ps1`): verifies every path, symbol and link in `docs/map/`. One `PASS` line, or one `BROKEN` line per stale pointer.
 
-**Quiet runner** (`bin/ult-run`, `bin/ult-run.ps1`): wraps any check command. Success prints one line; failure prints the last 40 lines; the full log goes to `.ult/logs/`. Most check runs cost a few tokens and need no subagent.
+**Quiet runner** (`skills/ship/scripts/ult-run`, `ult-run.ps1`): wraps any check command. Success prints one line; failure prints the last 40 lines; the full log goes to `.ult/logs/`. Most check runs cost a few tokens and need no subagent.
 
 **Task file** (`.ult/task.md`): `ship` writes the goal contract and the slice checklist here and ticks slices as they land. After context compaction or in a new session, the session-start hook points the agent back to it, so a long task resumes where it stopped.
 
@@ -128,9 +128,9 @@ Every script has a bash version and a PowerShell version with the same behavior,
 
 | Setup | Hooks run | Quiet runner |
 | --- | --- | --- |
-| Linux, macOS | `.sh` through `sh` | `bin/ult-run` |
-| Windows with Git for Windows (Git Bash) | `.sh` through Git Bash | `bin/ult-run` |
-| Windows without Git Bash | `.ps1` through PowerShell | `bin/ult-run.ps1` |
+| Linux, macOS | `.sh` through `sh` | `ult-run` |
+| Windows with Git for Windows (Git Bash) | `.sh` through Git Bash | `ult-run` |
+| Windows without Git Bash | `.ps1` through PowerShell | `ult-run.ps1` |
 
 The commit guard watches `git commit` in both the Bash tool and the PowerShell tool. The PowerShell scripts run on Windows PowerShell 5.1 and PowerShell 7 and are started with `-ExecutionPolicy Bypass`, so no policy change is needed. `.gitattributes` keeps line endings at LF so the bash scripts survive a Windows checkout. Skills use only commands that are the same in both shells (`git`, `gh`, `rg`, `lake`).
 
@@ -160,11 +160,11 @@ For repos you work on from both systems, `/ult:setup` records check commands tha
 
 **Issues carry the plan in full, then die.** Requirements need a home before code exists, and that home is the issue. A sub-issue states everything its part needs, written out, because a fresh session that has to chase references through other docs guesses at the gaps. Copying is safe there and nowhere else: the issue is read once, its PR closes it, and from then on the tests are the requirement. A decision that changes while parts are still open is edited into each open issue that carries it, with a dated line.
 
-**Drift is caught by a script, not by care.** `bin/ult-doccheck` reads `docs/map/` and fails on every backticked path that no longer exists, every symbol that no longer occurs in the file named before it, and every dead relative link. `ult:ship` runs it on every change, so a rename that forgets the map fails before the PR.
+**Drift is caught by a script, not by care.** `ult-doccheck` reads `docs/map/` and fails on every backticked path that no longer exists, every symbol that no longer occurs in the file named before it, and every dead relative link. `ship` runs it on every change, so a rename that forgets the map fails before the PR.
 
 **The author cannot see the holes in its own doc.** It knows what it meant, so it reads the meaning into the gaps. The cold reader is therefore an agent with no memory and one tool, `Read`, given the file paths and nothing else: no summary, no conversation, no repo. That is exactly the position of every later session. It first says what it would build and quotes its source, so a guess shows up as a guess, and then attacks the docs by fixed categories. A finding must point at a line and change what gets built, so wording and taste are excluded. A second round uses a new goldfish that has not seen the first, at most two rounds, and anything left standing is written into the doc as `Open` or `Risks` rather than hidden.
 
-**Big work is decided first, then split into issues.** One oversized change is reviewed badly, verified badly and reverted whole, and the session that builds it fills its context before the end, so its last decisions are its worst. `ult:plan` has four size tests. Past any of them nothing is built: `grill-me` moves the decisions to the user while the user is there, then files parts that each pass the size tests. A part is an issue, not a line in a reply, so it survives the session. Its body holds everything the part needs, so a fresh session starts from a clean context and reads one issue to know what to build.
+**Big work is decided first, then split into issues.** One oversized change is reviewed badly, verified badly and reverted whole, and the session that builds it fills its context before the end, so its last decisions are its worst. `plan` has four size tests. Past any of them nothing is built: `grill-me` moves the decisions to the user while the user is there, then files parts that each pass the size tests. A part is an issue, not a line in a reply, so it survives the session. Its body holds everything the part needs, so a fresh session starts from a clean context and reads one issue to know what to build.
 
 **Generated UI is a default, so the fix is a decision.** A ban list alone moves the model to the next most common choice. The design skill therefore asks for three candidate directions and treats the first as the one everybody gets, requires three named departures from the default with a reason each, and pairs every tell in `SLOP.md` with what to do instead. Copy gets the same treatment in `COPY.md`: four tests (swap, proof, spoken, delete) before a list of words. The part a regex can catch (gradient text, dead links, placeholder names, stock phrases, emoji icons) is in `tells.txt` and is found by `rg` at no model cost. The rest is judged by the critic from screenshots.
 
@@ -184,17 +184,17 @@ For repos you work on from both systems, `/ult:setup` records check commands tha
 
 ## Changing it
 
-Edit the files and run `bash scripts/check.sh`. It validates the manifests, enforces the size budgets in `CLAUDE.md`, checks links, tests the tells file against sample markup, keeps the two graders on one scale and tests the hooks and the runner in bash and, when `pwsh` or `powershell` is installed, in PowerShell. CI runs it on Ubuntu and Windows. Tune first:
+Edit the files and run `bash scripts/check.sh`. It validates the manifests, checks every skill against the Agent Skills spec and that each one carries what it needs to run without the plugin, enforces the size budgets in `CLAUDE.md`, checks links, tests the tells file against sample markup, keeps the two graders on one scale and tests the hooks and the runner in bash and, when `pwsh` or `powershell` is installed, in PowerShell. CI runs it on Ubuntu and Windows. Tune first:
 
 - `skills/pr/SKILL.md`, section "Merge gate": what may merge without you.
 - `skills/design/REFERENCES.md`: the sites you consider the best.
 - `skills/design/SLOP.md`, `COPY.md` and `tells.txt`: what you count as a tell. Add one whenever you spot a new giveaway.
 - `skills/grill-me/INTERVIEW.md`: how hard the interview pushes, how it asks, what it leaves to the agent and when it stops.
-- `skills/new/DOCS.md`: the doc templates and the rules for agent-readable docs. `agents/goldfish.md`: what the cold reader counts as a weak point and when it says `READY`.
+- `skills/new/DOCS.md`: the doc templates and the rules for agent-readable docs. `skills/new/agents/goldfish.md`: what the cold reader counts as a weak point and when it says `READY`.
 - `skills/plan/SKILL.md`, step "Size": when work counts as too big for one pull request.
-- `agents/reviewer.md`, section "Admit a finding only when": how strict the reviewer is.
-- `skills/grade/SKILL.md`, section "Loop": the bar. The rubrics are in `agents/reviewer.md` and `agents/critic.md`.
+- `skills/grade/agents/reviewer.md`, section "Admit a finding only when": how strict the reviewer is.
+- `skills/grade/SKILL.md`, section "Loop": the bar. The rubrics are in `skills/grade/agents/reviewer.md` and `critic.md`.
 - `skills/garden/TS.md` and `SYSTEMS.md`: your stack conventions.
-- `hooks/core.md`: the always-on rules. Keep it under 450 words.
+- `skills/setup/CORE.md`: the always-on rules. Keep it under 450 words.
 
 See [CREDITS.md](CREDITS.md) for the projects this draws on.

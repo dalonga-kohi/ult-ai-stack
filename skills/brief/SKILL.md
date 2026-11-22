@@ -37,4 +37,4 @@ Reply: <the exact shape, with a size cap>
 
 ## On request
 
-`/ult:brief <rough request>`: read enough of the repo to fill `Context` and `Done when` with real paths and a real command, then print the brief ready to paste, usually as a `/ult:ship` request. Ask only when the request has two readings that lead to different products. Build nothing.
+`/ult:brief <rough request>`: read enough of the repo to fill `Context` and `Done when` with real paths and a real command, then print the brief ready to paste, usually as a `/ult:ship` request. Ask only when the request has two readings that lead to different products. Build nothing. Write each command the way your skill list names the skill: `/ult:ship` from the plugin, `/ship` when installed alone.

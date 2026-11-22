@@ -4,7 +4,7 @@
 
 - Make illegal states unrepresentable with types before reaching for runtime checks.
 - Errors carry what failed and with which input; add context where the error crosses a module boundary, once.
-- Measure before optimizing. A benchmark and a profile come before any change made for speed; see the hillclimb reference in `ult:goal`.
+- Measure before optimizing. A benchmark and a profile come before any change made for speed; see the hillclimb reference in `goal`.
 - Concurrency has one owner per piece of mutable state. Share by passing messages or by a lock with a documented, single acquisition order.
 - Property-based tests for parsers, encoders, data structures and anything with an invariant.
 

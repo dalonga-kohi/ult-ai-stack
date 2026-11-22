@@ -20,7 +20,7 @@ Galleries, to find more of one kind: godly.website, land-book.com, mobbin.com (a
 
 ## What to extract
 
-Give `ult:design-scout` the surface, the audience and three to five URLs. Ask for numbers:
+Give `design-scout` the surface, the audience and three to five URLs. Ask for numbers:
 
 - **Layout**: max content width, column grid, section padding, what is above the fold at 1440 and at 390.
 - **Type**: families, the size scale, weights, tracking on display sizes, measure.

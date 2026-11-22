@@ -13,22 +13,22 @@ for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.
   "$py" -m json.tool "$f" >/dev/null 2>&1 || err "$f: invalid JSON"
 done
 
-for f in hooks/*.sh scripts/*.sh bin/ult-run bin/ult-doccheck; do
+for f in hooks/*.sh scripts/*.sh skills/ship/scripts/ult-run skills/map/scripts/ult-doccheck; do
   bash -n "$f" || err "$f: syntax"
 done
 
-for f in hooks/*.sh bin/ult-run bin/ult-doccheck; do
+for f in hooks/*.sh skills/ship/scripts/ult-run skills/map/scripts/ult-doccheck; do
   [ -f "${f%.sh}.ps1" ] || err "$f: no PowerShell twin ${f%.sh}.ps1"
 done
 
-words=$(wc -w < hooks/core.md)
-[ "$words" -le 450 ] || err "hooks/core.md: $words words, budget 450"
+words=$(wc -w < skills/setup/CORE.md)
+[ "$words" -le 450 ] || err "skills/setup/CORE.md: $words words, budget 450"
 
-for f in skills/*/SKILL.md agents/*.md; do
+for f in skills/*/SKILL.md skills/*/agents/*.md; do
   name=$(awk '/^---$/{n++; next} n==1 && /^name:/{sub(/^name:[ ]*/, ""); print}' "$f")
   desc=$(awk '/^---$/{n++; next} n==1 && /^description:/{sub(/^description:[ ]*/, ""); print}' "$f")
   expected=$(basename "$(dirname "$f")")
-  case "$f" in agents/*) expected=$(basename "$f" .md) ;; esac
+  case "$f" in */agents/*) expected=$(basename "$f" .md) ;; esac
   [ "$name" = "$expected" ] || err "$f: name '$name' does not match '$expected'"
   [ -n "$desc" ] || err "$f: no description"
   dw=$(printf '%s' "$desc" | wc -w)
@@ -48,28 +48,39 @@ done
 
 while IFS=: read -r file target; do
   [ -f "$(dirname "$file")/$target" ] || err "$file: broken link $target"
-done < <(grep -oHE '\]\((\.\./[a-z-]+/)?[A-Z][A-Z_-]*\.md\)' skills/*/*.md README.md 2>/dev/null | sed -E 's/\]\((.*)\)$/\1/')
+done < <(grep -oHE '\]\((\.\./[a-z-]+/)?(agents/[a-z-]+|[A-Z][A-Z_-]*)\.md\)' skills/*/*.md README.md 2>/dev/null | sed -E 's/\]\((.*)\)$/\1/')
 
-if grep -nE '\$\(cat <<|<<-?.?EOF' skills/*/*.md agents/*.md; then
+# The plugin loads each agent from inside its skill, so `npx skills` ships the same file.
+listed=$("$py" -c "import json; print('\n'.join(sorted(p[2:] for p in json.load(open('.claude-plugin/plugin.json'))['agents'])))")
+[ "$listed" = "$(ls skills/*/agents/*.md | sort)" ] || err ".claude-plugin/plugin.json: 'agents' must list exactly skills/*/agents/*.md"
+# Installed alone, skills are not named ult:<skill>; only the command clause may show the prefix.
+if grep -nE '(^|[^/])ult:[a-z]' skills/*/*.md skills/*/agents/*.md | grep -v 'skill list names this skill'; then err "skills: refer to skills and agents without the ult: prefix"; fi
+# A skill that sends a subagent must say how to run it when the agent is not installed.
+for d in skills/*/; do
+  uses=$(grep -lE --exclude=CORE.md '`(scout|verifier|design-scout|researcher|reviewer|critic|goldfish)`' "$d"*.md 2>/dev/null || true)
+  [ -z "$uses" ] || grep -q '^\*\*Subagents\.\*\*' "$d/SKILL.md" || err "$d: names a subagent but SKILL.md has no **Subagents.** fallback"
+done
+
+if grep -nE '\$\(cat <<|<<-?.?EOF' skills/*/*.md skills/*/agents/*.md; then
   err "skills and agents must not use heredocs: they do not run in PowerShell"
 fi
 
 scale() { grep -E '^(90-100|75-89|60-74|40-59|0-39) ' "$1"; }
-[ "$(scale agents/reviewer.md | wc -l)" -eq 5 ] || err "agents/reviewer.md: the grading scale needs 5 bands"
-[ "$(scale agents/reviewer.md)" = "$(scale agents/critic.md)" ] || err "agents/reviewer.md and agents/critic.md: the grading scale differs"
-rubric=$(grep -oE 'GRADE code/[0-9]+' agents/reviewer.md | sort -u)
-[ "$(printf '%s\n' "$rubric" | wc -l)" -eq 1 ] || err "agents/reviewer.md: more than one code rubric version"
+[ "$(scale skills/grade/agents/reviewer.md | wc -l)" -eq 5 ] || err "skills/grade/agents/reviewer.md: the grading scale needs 5 bands"
+[ "$(scale skills/grade/agents/reviewer.md)" = "$(scale skills/grade/agents/critic.md)" ] || err "skills/grade/agents/reviewer.md and skills/grade/agents/critic.md: the grading scale differs"
+rubric=$(grep -oE 'GRADE code/[0-9]+' skills/grade/agents/reviewer.md | sort -u)
+[ "$(printf '%s\n' "$rubric" | wc -l)" -eq 1 ] || err "skills/grade/agents/reviewer.md: more than one code rubric version"
 grep -q "${rubric#GRADE }" skills/grade/SKILL.md || err "skills/grade/SKILL.md does not name the reviewer's rubric ${rubric#GRADE }"
-grep -q '^CLEAN' <(grep -oE 'CLEAN: <[^>]*>' agents/reviewer.md) || err "agents/reviewer.md: the reply shape lost its CLEAN form"
+grep -q '^CLEAN' <(grep -oE 'CLEAN: <[^>]*>' skills/grade/agents/reviewer.md) || err "skills/grade/agents/reviewer.md: the reply shape lost its CLEAN form"
 
-[ "$(awk '/^---$/{n++; next} n==1 && /^tools:/' agents/goldfish.md)" = "tools: Read" ] || err "agents/goldfish.md: the cold reader must have only the Read tool, or it stops being cold"
-grep -q '^VERDICT: READY | NOT READY' agents/goldfish.md || err "agents/goldfish.md: the reply shape lost its VERDICT line"
+[ "$(awk '/^---$/{n++; next} n==1 && /^tools:/' skills/new/agents/goldfish.md)" = "tools: Read" ] || err "skills/new/agents/goldfish.md: the cold reader must have only the Read tool, or it stops being cold"
+grep -q '^VERDICT: READY | NOT READY' skills/new/agents/goldfish.md || err "skills/new/agents/goldfish.md: the reply shape lost its VERDICT line"
 grep -q '@ <pin>' skills/grill-me/ISSUES.md && err "skills/grill-me/ISSUES.md: a sub-issue must be self-contained, not cite docs at a pin"
 grep -q '^## Requirements' skills/grill-me/ISSUES.md || err "skills/grill-me/ISSUES.md: sub-issues must carry their requirements in full"
-grep -rn 'docs/specs' skills agents hooks && err "docs/specs is gone: requirements live in issues, then in code and tests"
-grep -q '^COPY ' agents/goldfish.md || err "agents/goldfish.md: the reply shape lost its COPY line, the drift finding for durable docs"
-grep -q '\*\*Code is the truth' hooks/core.md || err "hooks/core.md: lost the rule that code is the truth"
-grep -q 'ult:goldfish' skills/new/DOCS.md || err "skills/new/DOCS.md: the cold read no longer uses ult:goldfish"
+grep -rn 'docs/specs' skills hooks && err "docs/specs is gone: requirements live in issues, then in code and tests"
+grep -q '^COPY ' skills/new/agents/goldfish.md || err "skills/new/agents/goldfish.md: the reply shape lost its COPY line, the drift finding for durable docs"
+grep -q '\*\*Code is the truth' skills/setup/CORE.md || err "skills/setup/CORE.md: lost the rule that code is the truth"
+grep -q '`goldfish`' skills/new/DOCS.md || err "skills/new/DOCS.md: the cold read no longer uses goldfish"
 
 tells_cases() {
   local tells=skills/design/tells.txt tmp hits
@@ -192,15 +203,15 @@ session_case() {
 }
 
 guard_cases commit-guard.sh bash "$root/hooks/commit-guard.sh"
-doccheck_cases ult-doccheck bash "$root/bin/ult-doccheck"
-runner_cases ult-run 'seq 1 500' 'seq 1 500; exit 3' bash "$root/bin/ult-run"
+doccheck_cases ult-doccheck bash "$root/skills/map/scripts/ult-doccheck"
+runner_cases ult-run 'seq 1 500' 'seq 1 500; exit 3' bash "$root/skills/ship/scripts/ult-run"
 session_case session-start.sh bash hooks/session-start.sh
 CLAUDE_PROJECT_DIR="$root" bash hooks/commit-guard.sh </dev/null 2>/dev/null || err "this repo's own diff trips commit-guard.sh"
 
 if [ -n "$ps" ]; then
   guard_cases commit-guard.ps1 "$ps" -NoProfile -ExecutionPolicy Bypass -File "$root/hooks/commit-guard.ps1"
-  runner_cases ult-run.ps1 '1..500' '1..500; exit 3' "$ps" -NoProfile -ExecutionPolicy Bypass -File "$root/bin/ult-run.ps1"
-  doccheck_cases ult-doccheck.ps1 "$ps" -NoProfile -ExecutionPolicy Bypass -File "$root/bin/ult-doccheck.ps1"
+  runner_cases ult-run.ps1 '1..500' '1..500; exit 3' "$ps" -NoProfile -ExecutionPolicy Bypass -File "$root/skills/ship/scripts/ult-run.ps1"
+  doccheck_cases ult-doccheck.ps1 "$ps" -NoProfile -ExecutionPolicy Bypass -File "$root/skills/map/scripts/ult-doccheck.ps1"
   session_case session-start.ps1 "$ps" -NoProfile -ExecutionPolicy Bypass -File "$root/hooks/session-start.ps1"
   CLAUDE_PROJECT_DIR="$root" "$ps" -NoProfile -ExecutionPolicy Bypass -File "$root/hooks/commit-guard.ps1" </dev/null 2>/dev/null || err "this repo's own diff trips commit-guard.ps1"
 fi
@@ -239,5 +250,5 @@ done < <(hook_commands)
 rm -rf "$tmp"
 [ "$n" -ge 3 ] || err "expected at least 3 hook commands, found $n"
 
-[ "$fail" -eq 0 ] && echo "PASS core=${words}w skills=$(ls skills | wc -l) agents=$(ls agents | wc -l) powershell=${ps:-not-tested}"
+[ "$fail" -eq 0 ] && echo "PASS core=${words}w skills=$(ls skills | wc -l) agents=$(ls skills/*/agents/*.md | wc -l) powershell=${ps:-not-tested}"
 exit "$fail"

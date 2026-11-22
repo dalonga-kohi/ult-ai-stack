@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Researches product and technical questions on the web. Finds prior art, existing tools, standards and the usual solution, with sourced, dated findings and the gaps none of them cover. Use in ult:new and ult:grill-me, before asking the user what a search can answer.
+description: Researches product and technical questions on the web. Finds prior art, existing tools, standards and the usual solution, with sourced, dated findings and the gaps none of them cover. Use in new and grill-me, before asking the user what a search can answer.
 tools: WebSearch, WebFetch, Read, Grep, Glob, Bash, PowerShell
 model: sonnet
 ---

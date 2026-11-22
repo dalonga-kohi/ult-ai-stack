@@ -2,14 +2,14 @@
 
 The issues are the plan. Each sub-issue is the whole brief for one fresh session: that session reads the issue and the code, and nothing else, so the issue states every requirement, edge case, term and decision its part needs, in full. Copying is safe here because an issue is consumed once: its PR closes it, and from then on the code and its tests are the truth. A link to another doc is background, never a substitute for a line the builder needs.
 
-Write every body to a file with the Write tool and pass it with `--body-file`. Drafts live in `.ult/epic/`; `ult:new`, which files several epics, uses one folder per epic, `.ult/epic/<e>/`, and the paths below are relative to it. This works in bash and PowerShell alike, and an inline quoted body does not. `gh issue create` prints the new issue's URL, and the number is its last segment.
+Write every body to a file with the Write tool and pass it with `--body-file`. Drafts live in `.ult/epic/`; `new`, which files several epics, uses one folder per epic, `.ult/epic/<e>/`, and the paths below are relative to it. This works in bash and PowerShell alike, and an inline quoted body does not. `gh issue create` prints the new issue's URL, and the number is its last segment.
 
 ## 1. Label
 
 Run `gh label list --search epic`. If no `epic` label is listed, create it:
 
 ```
-gh label create epic --description "Parent issue split into sub-issues by ult:grill-me or ult:new"
+gh label create epic --description "Parent issue split into sub-issues by grill-me or new"
 ```
 
 ## 2. Parent
@@ -52,7 +52,7 @@ gh issue create --title "<area>: <the outcome, in a few words>" --label epic --b
 - [ ] #<a> <title>: R1, R2, E1
 ```
 
-For an `ult:new` epic, `Why` cites the `Problem` and `Scope` line of `docs/PRODUCT.md` it delivers, and `Requirements` are what the capability must do, derived from its scenarios.
+For an `new` epic, `Why` cites the `Problem` and `Scope` line of `docs/PRODUCT.md` it delivers, and `Requirements` are what the capability must do, derived from its scenarios.
 
 ## 3. Sub-issues, in order
 
@@ -95,7 +95,7 @@ Needs you: <the decision or access only the user can give | no>
 
 `Requirements` carries every `R` and `E` this part delivers, written out; the ids match the parent so the user can trace them. `Decisions` carries every decision and ADR the part must respect, restated in one line each. A decision that is a new ADR is drafted in full under `Context`, and the part adds it to `docs/adr/`.
 
-`Done when` becomes the goal contract when `ult:ship` picks the issue up, so write checks that fail today, at least one per requirement. Before you file a part, run its `Done when` command and confirm it fails or does not yet exist.
+`Done when` becomes the goal contract when `ship` picks the issue up, so write checks that fail today, at least one per requirement. Before you file a part, run its `Done when` command and confirm it fails or does not yet exist.
 
 ## 4. Link
 

@@ -9,14 +9,16 @@ argument-hint: [what to grade]
 
 A check says whether the work does the job. A grade says how well, as a number you can compare with the last one. Checks gate and grades rank: a high grade never excuses a red check, and a grade never replaces the goal contract.
 
+**Subagents.** `reviewer` [agents/reviewer.md](agents/reviewer.md), `critic` [agents/critic.md](agents/critic.md). Use the agent of that name when you have it. Otherwise start a fresh general-purpose subagent, never a fork, so it sees none of this conversation: the model in the file's `model:` line (your nearest equivalent outside Claude), a prompt of the file's body, then `Use only these tools: <list>` when it has a `tools:` line, then the task. It replies in the shape its body sets.
+
 ## Who grades what
 
 | Subject | Grader | Give it |
 | --- | --- | --- |
-| Code: a diff, or files as they stand | `ult:reviewer` | the base ref or the paths, the goal contract, the mutant count from `ult:goal` |
-| UI: a rendered page or component | `ult:critic` | screenshot paths, the repo's `DESIGN.md`, and the absolute paths of `CRAFT.md`, `SLOP.md` and `COPY.md` |
-| Prose: UI text, a README, docs, error messages | `ult:critic` | the files and the absolute path of `COPY.md` |
-| A metric (speed, size, accuracy) | the frozen harness in `ult:goal`, never a grader | |
+| Code: a diff, or files as they stand | `reviewer` | the base ref or the paths, the goal contract, the mutant count from `goal` |
+| UI: a rendered page or component | `critic` | screenshot paths, the repo's `DESIGN.md`, and the absolute paths of `CRAFT.md`, `SLOP.md` and `COPY.md` |
+| Prose: UI text, a README, docs, error messages | `critic` | the files and the absolute path of `COPY.md` |
+| A metric (speed, size, accuracy) | the frozen harness in `goal`, never a grader | |
 
 The three rule files are in `../design/` relative to this skill's directory.
 
@@ -39,14 +41,14 @@ A fresh grader on work it has not seen always has something to say, so regrading
 
 **Code: one review, one recheck.**
 
-1. Review: `ult:reviewer` with the row's inputs. `CLEAN` at the bar ends the loop here.
+1. Review: `reviewer` with the row's inputs. `CLEAN` at the bar ends the loop here.
 2. Note the current commit as the fix ref. Fix every `BLOCKER`, then each `SHOULD` you agree with. Run the check a `RISK` names; fix it if it is real. Rerun the goal contract's checks.
-3. Recheck: `ult:reviewer` again with the findings as it wrote them and the fix ref. It verifies them and reads only the fix. Its grade is the one you record.
+3. Recheck: `reviewer` again with the findings as it wrote them and the fix ref. It verifies them and reads only the fix. Its grade is the one you record.
 4. A second recheck only when a `BLOCKER` is still open. Never a second full review of the same diff.
 
 **UI and prose: at most two regrades.**
 
-1. Grade with `ult:critic`.
+1. Grade with `critic`.
 2. Under the bar: fix its `Raise` items, then every other finding you agree with, largest first.
 3. Regrade with a new critic. Stop at the bar, or when a regrade moves the total by less than 4.
 

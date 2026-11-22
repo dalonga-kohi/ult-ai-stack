@@ -1,6 +1,6 @@
 # The interview
 
-Read this before the first question. `ult:grill-me` and `ult:new` both run it.
+Read this before the first question. `grill-me` and `new` both run it.
 
 The first thing a user says is a sketch of a solution. What they need is behind it, and it is usually narrower, stranger and more specific than the sketch. The job is to find that need, break every part of the idea that will not hold, and state what survives so exactly that an agent that never met the user would build the right thing. A wrong guess costs a few seconds to correct now and a rebuild later.
 
@@ -50,7 +50,7 @@ In an existing repo, layers 1 and 2 are often settled by `docs/PRODUCT.md` and t
 - **Pin the words.** An overloaded word ("account", "project", "user", "sync", "share") gets one agreed meaning, written under `Terms`, before any decision that depends on it.
 - **Pre-mortem.** Once the concept holds: "It is a year from now and this failed. What is the most likely reason?" Then give your own answer to the same question. Every reason becomes a requirement, a non-goal or a risk with a test.
 - **Kill criteria.** Ask what result would mean stop: the signal that the bet did not pay. Record it under `Risks`.
-- **Research before asking.** When the world can answer (prior art, a standard, a known pitfall, the usual way to do it), find out first with `ult:researcher` and bring the finding as your recommendation. Never ask the user what a search would tell you.
+- **Research before asking.** When the world can answer (prior art, a standard, a known pitfall, the usual way to do it), find out first with `researcher` and bring the finding as your recommendation. Never ask the user what a search would tell you.
 - **Push back with evidence.** When something close to the idea already exists, say so with the link and ask what is different. The difference is the product. If nothing is different, recommend using what exists.
 
 ## Record

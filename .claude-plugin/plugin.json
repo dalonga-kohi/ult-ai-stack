@@ -1,8 +1,19 @@
 {
   "name": "ult",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Feature to merged PR with verifiable goals, a tended codebase and a small context footprint.",
-  "author": { "name": "Sebastian Krzyzak" },
+  "author": {
+    "name": "Sebastian Krzyzak"
+  },
   "repository": "https://github.com/dalonga-kohi/ult-ai-stack",
-  "license": "MIT"
+  "license": "MIT",
+  "agents": [
+    "./skills/map/agents/scout.md",
+    "./skills/ship/agents/verifier.md",
+    "./skills/design/agents/design-scout.md",
+    "./skills/grill-me/agents/researcher.md",
+    "./skills/grade/agents/reviewer.md",
+    "./skills/grade/agents/critic.md",
+    "./skills/new/agents/goldfish.md"
+  ]
 }

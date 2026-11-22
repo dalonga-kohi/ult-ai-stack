@@ -25,7 +25,7 @@ Stack rules: [TS.md](TS.md) for TypeScript, React and Next.js. [SYSTEMS.md](SYST
 - **Three uses before an abstraction.** Two similar blocks stay as two blocks. Extract on the third, when the shape is known.
 - **Migrate, then delete.** When you replace something, move every caller and remove the old path in the same change. No parallel old and new, no compatibility shim nobody asked for.
 - **Fix the cause.** A guard added where the symptom shows leaves the bug alive. Follow the bad value to where it was made and fix it there.
-- **Stay in your bed.** Touch only what the goal needs. Mess you notice elsewhere goes to `ult:defer`.
+- **Stay in your bed.** Touch only what the goal needs. Mess you notice elsewhere goes to `defer`.
 
 ## Easy to replace
 
