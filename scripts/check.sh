@@ -38,6 +38,12 @@ done
 for f in skills/*/SKILL.md; do
   lines=$(wc -l < "$f")
   [ "$lines" -le 90 ] || err "$f: $lines lines, budget 90"
+  # Agent Skills spec (agentskills.io), which `npx skills` and skills.sh read.
+  name=$(awk '/^---$/{n++; next} n==1 && /^name:/{sub(/^name:[ ]*/, ""); print}' "$f")
+  printf '%s' "$name" | grep -qE '^[a-z0-9]+(-[a-z0-9]+)*$' && [ ${#name} -le 64 ] || err "$f: name '$name' breaks the Agent Skills spec"
+  desc=$(awk '/^---$/{n++; next} n==1 && /^description:/{sub(/^description:[ ]*/, ""); print}' "$f")
+  [ ${#desc} -le 1024 ] || err "$f: description over 1024 characters"
+  awk '/^---$/{n++; next} n==1' "$f" | grep -qx 'license: MIT' || err "$f: no 'license: MIT' in frontmatter; a skill installed alone does not carry LICENSE"
 done
 
 while IFS=: read -r file target; do

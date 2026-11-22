@@ -9,6 +9,14 @@ A Claude Code plugin that takes a request ("implement this feature") to a pull r
 /plugin install ult@ult-ai-stack
 ```
 
+The skills alone, for Claude Code, Codex, Cursor and the other agents [skills.sh](https://skills.sh/dalonga-kohi/ult-ai-stack) supports:
+
+```
+npx skills add dalonga-kohi/ult-ai-stack
+```
+
+This installs the skills only. The subagents, the always-on rules, the commit guard and the scripts in `bin/` come with the plugin.
+
 Requirements: `git`, the GitHub CLI (`gh auth login`), and Lean 4 through `elan` if you want `ult:prove`. Works on Linux, macOS and Windows; see [Windows](#windows).
 
 Then, once in each repository:

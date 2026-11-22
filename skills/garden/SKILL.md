@@ -1,6 +1,7 @@
 ---
 name: garden
 description: How to shape code so the codebase stays small, modular and easy to change. Use when designing a module or interface, adding a file, refactoring, or deciding whether an abstraction or a comment is justified.
+license: MIT
 ---
 
 # Tend the garden

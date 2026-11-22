@@ -1,6 +1,7 @@
 ---
 name: map
 description: Create or update the feature map in docs/map, the index of what the product does and where each feature lives in the code. Use when a repo has no map, or after a change to behavior, entry points or verification commands.
+license: MIT
 ---
 
 # Feature map

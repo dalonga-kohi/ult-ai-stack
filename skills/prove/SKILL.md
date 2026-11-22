@@ -1,6 +1,7 @@
 ---
 name: prove
 description: Model an algorithm in Lean 4 and prove its key property. Use when a task has a non-trivial algorithm, an invariant that must always hold, or an optimized version of simple logic (scheduling, ranking, pricing, parsing, merging, numeric code). Skip for CRUD, glue and UI.
+license: MIT
 ---
 
 # Prove

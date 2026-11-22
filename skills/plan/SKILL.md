@@ -1,6 +1,7 @@
 ---
 name: plan
 description: Find the shortest path from the current code to a goal before building. Reuse, cut, choose a route, slice vertically, and send work too big for one pull request to ult:grill-me. Use before any non-trivial implementation, or alone to plan without coding.
+license: MIT
 argument-hint: <what to plan>
 ---
 

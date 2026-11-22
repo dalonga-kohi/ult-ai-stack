@@ -1,6 +1,7 @@
 ---
 name: brief
 description: Write the prompt for another agent, or turn a rough request into one. Covers the goal, the context the reader lacks, the done-check, the limits and the reply shape. Use before spawning a subagent or when asked to sharpen a prompt.
+license: MIT
 argument-hint: <rough request>
 ---
 

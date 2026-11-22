@@ -1,6 +1,7 @@
 ---
 name: defer
 description: Open a GitHub issue for a problem that is real but outside the current task, instead of fixing it in this diff or leaving a marker in the code. Use when you notice a bug, debt or follow-up you will not handle now.
+license: MIT
 ---
 
 # Defer with an issue

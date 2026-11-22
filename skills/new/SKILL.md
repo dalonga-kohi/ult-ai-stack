@@ -1,6 +1,7 @@
 ---
 name: new
 description: Turn a loose idea into a defined project. Interrogate purpose and concept, research prior art, then write docs/PRODUCT.md and ADRs, test them with a cold reader, and file the first epics with sub-issues. Writes no code. Use when starting a project from scratch.
+license: MIT
 argument-hint: <the idea, however loose>
 ---
 

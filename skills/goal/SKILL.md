@@ -1,6 +1,7 @@
 ---
 name: goal
 description: Write a goal contract, the verifiable target for a task, before changing code. Use at the start of any implementation, bug fix, refactor or performance work.
+license: MIT
 ---
 
 # Goal contract

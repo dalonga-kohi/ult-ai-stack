@@ -1,6 +1,7 @@
 ---
 name: ship
 description: Take a feature or fix from request or issue to pull request, end to end. Use when the user asks to implement, build, add or fix something, or to do an issue, and wants it shipped.
+license: MIT
 argument-hint: <what to build | #issue>
 ---
 

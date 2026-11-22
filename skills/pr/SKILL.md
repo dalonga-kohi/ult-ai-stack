@@ -1,6 +1,7 @@
 ---
 name: pr
 description: Open a pull request with a visual summary, before-and-after evidence and a risk statement, then decide whether it may merge without a human. Use whenever work is ready to leave the branch.
+license: MIT
 ---
 
 # Pull request

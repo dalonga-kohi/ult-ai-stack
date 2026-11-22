@@ -1,6 +1,7 @@
 ---
 name: setup
 description: Prepare a repository for the ult workflow, once per repo. Records the check commands, creates the feature map and confirms GitHub access.
+license: MIT
 disable-model-invocation: true
 ---
 

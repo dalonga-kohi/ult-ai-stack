@@ -1,6 +1,7 @@
 ---
 name: debug
 description: Find and fix the root cause of a bug, a failing test, a flaky test or unexpected behavior. Use before changing any code in response to something that does not work.
+license: MIT
 ---
 
 # Debug

@@ -1,6 +1,7 @@
 ---
 name: grill-me
 description: Interrogate the user on a feature until its purpose and behavior survive challenge, research prior art, then file an epic with self-contained, session-sized sub-issues, each tested by a cold reader. Use for large or vague work, or to grill a plan.
+license: MIT
 argument-hint: <the feature or plan>
 ---
 

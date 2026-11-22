@@ -1,6 +1,7 @@
 ---
 name: next
 description: Say where the work stands and the one thing to do next, with the command to paste. Reads the task file, the branch, open pull requests and open epics. Use when resuming, after a break, or when asked what is next or left.
+license: MIT
 ---
 
 # Next

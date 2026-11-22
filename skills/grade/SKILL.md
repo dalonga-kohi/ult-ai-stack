@@ -1,6 +1,7 @@
 ---
 name: grade
 description: Score work from 1 to 100 against a fixed rubric with a fresh-context grader. Covers code, rendered UI and copy. Use before a PR, after UI work, or to get a baseline for something that exists before improving it.
+license: MIT
 argument-hint: [what to grade]
 ---
 

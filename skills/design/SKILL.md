@@ -1,6 +1,7 @@
 ---
 name: design
 description: Design and build frontend UI and its copy, from references to a rendered, graded result that does not read as generated. Use when creating or restyling a page, screen or component, writing user-facing text, or when a UI looks generic or unfinished.
+license: MIT
 ---
 
 # Design
